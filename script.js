@@ -1,0 +1,126 @@
+let board = document.querySelector(".board");
+let startPage = document.querySelector(".start-over");
+let startBtn = document.querySelector(".start-btn");
+let endBtn = document.querySelector(".end-btn");
+let start = document.querySelector(".start");
+let end = document.querySelector(".end");
+
+let cubeHeight = 80;
+let cubeWidth = 80;
+
+let cols = Math.floor(board.clientWidth / cubeWidth);
+let rows = Math.floor(board.clientHeight / cubeHeight);
+
+let blocks = [];
+let snake = [
+  {
+    x: Math.floor(Math.random() * rows),
+    y: Math.floor(Math.random() * cols),
+  },
+];
+let direction = "left";
+let food = {
+  x: Math.floor(Math.random() * rows),
+  y: Math.floor(Math.random() * cols),
+};
+let rndrIntervl = null;
+
+for (let row = 0; row < rows; row++) {
+  for (let col = 0; col < cols; col++) {
+    let cubes = document.createElement("div");
+    cubes.classList.add("cubes");
+    board.appendChild(cubes);
+    cubes.innerText = `${row}:${col}`;
+    blocks[`${row}-${col}`] = cubes;
+  }
+}
+
+//render game
+function render() {
+  let head = null;
+
+  // fod render
+  blocks[`${food.x}-${food.y}`].classList.add("food");
+
+  if (direction === "left") {
+    head = { x: snake[0].x, y: snake[0].y - 1 };
+  } else if (direction === "right") {
+    head = { x: snake[0].x, y: snake[0].y + 1 };
+  } else if (direction === "down") {
+    head = { x: snake[0].x + 1, y: snake[0].y };
+  } else if (direction === "up") {
+    head = { x: snake[0].x - 1, y: snake[0].y };
+  }
+
+  if (head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols) {
+    // alert("game over");
+    clearInterval(rndrIntervl);
+    startPage.style.display = "flex";
+    end.style.display = "block";
+    start.style.display = "none";
+  }
+
+  if (head.x == food.x && head.y == food.y) {
+    blocks[`${food.x}-${food.y}`].classList.remove("food");
+    food = {
+      x: Math.floor(Math.random() * rows),
+      y: Math.floor(Math.random() * cols),
+    };
+    blocks[`${food.x}-${food.y}`].classList.add("food");
+    snake.unshift(head);
+  }
+
+  snake.forEach((segment) => {
+    blocks[`${segment.x}-${segment.y}`].classList.remove("fill");
+  });
+
+  snake.unshift(head);
+  snake.pop();
+  snake.forEach((evnt) => {
+    blocks[`${evnt.x}-${evnt.y}`].classList.add("fill");
+  });
+}
+
+//start game
+startBtn.addEventListener("click", (e) => {
+  startPage.style.display = "none";
+  rndrIntervl = setInterval(() => {
+    render();
+  }, 300);
+});
+
+// restart game
+endBtn.addEventListener("click", restart);
+
+// restart fuction
+function restart() {
+  blocks[`${food.x}-${food.y}`].classList.remove("food");
+  startPage.style.display = "none";
+  snake = [
+    {
+      x: Math.floor(Math.random() * rows),
+      y: Math.floor(Math.random() * cols),
+    },
+  ];
+  food = {
+    x: Math.floor(Math.random() * rows),
+    y: Math.floor(Math.random() * cols),
+  };
+  direction = "down";
+  rndrIntervl = setInterval(() => {
+    render();
+  }, 300);
+}
+
+//key press game handle
+addEventListener("keydown", (keys) => {
+  if (keys.key === "ArrowLeft") {
+    direction = "left";
+  } else if (keys.key === "ArrowRight") {
+    direction = "right";
+  } else if (keys.key === "ArrowDown") {
+    direction = "down";
+  } else if (keys.key === "ArrowUp") {
+    direction = "up";
+  }
+});
