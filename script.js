@@ -30,7 +30,7 @@ for (let row = 0; row < rows; row++) {
     let cubes = document.createElement("div");
     cubes.classList.add("cubes");
     board.appendChild(cubes);
-    cubes.innerText = `${row}:${col}`;
+    // cubes.innerText = `${row}:${col}`;
     blocks[`${row}-${col}`] = cubes;
   }
 }
@@ -81,7 +81,7 @@ function render() {
   });
 }
 
-//start game
+//start game btn
 startBtn.addEventListener("click", (e) => {
   startPage.style.display = "none";
   rndrIntervl = setInterval(() => {
@@ -89,7 +89,7 @@ startBtn.addEventListener("click", (e) => {
   }, 300);
 });
 
-// restart game
+// restart game btn
 endBtn.addEventListener("click", restart);
 
 // restart fuction
