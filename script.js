@@ -5,6 +5,15 @@ let endBtn = document.querySelector(".end-btn");
 let start = document.querySelector(".start");
 let end = document.querySelector(".end");
 
+let highscoreId = document.querySelector(".highscore");
+let scoreId = document.querySelector(".score");
+let timeId = document.querySelector(".time");
+
+let time = `00-00`;
+let highscore = localStorage.getItem("highscore") || 0;
+highscoreId.innerText = highscore;
+let score = 0;
+
 let cubeHeight = 80;
 let cubeWidth = 80;
 
@@ -14,16 +23,17 @@ let rows = Math.floor(board.clientHeight / cubeHeight);
 let blocks = [];
 let snake = [
   {
-    x: Math.floor(Math.random() * rows),
-    y: Math.floor(Math.random() * cols),
+    x: 2,
+    y: 4,
   },
 ];
-let direction = "left";
+let direction = "right";
 let food = {
   x: Math.floor(Math.random() * rows),
   y: Math.floor(Math.random() * cols),
 };
 let rndrIntervl = null;
+let timeIntrvl = null;
 
 for (let row = 0; row < rows; row++) {
   for (let col = 0; col < cols; col++) {
@@ -68,6 +78,14 @@ function render() {
     };
     blocks[`${food.x}-${food.y}`].classList.add("food");
     snake.unshift(head);
+
+    score += 10;
+    scoreId.innerText = score;
+
+    if (score > highscore) {
+      highscore = score;
+      localStorage.setItem("highscore", highscore.toString());
+    }
   }
 
   snake.forEach((segment) => {
@@ -87,6 +105,19 @@ startBtn.addEventListener("click", (e) => {
   rndrIntervl = setInterval(() => {
     render();
   }, 300);
+
+  timeIntrvl = setInterval(() => {
+    let [min, sec] = time.split("-").map(Number);
+    if (sec == 59) {
+      min += 1;
+      sec = 0;
+    } else {
+      sec += 1;
+    }
+
+    time = `${min}-${sec}`;
+    timeId.innerText = time;
+  }, 1000);
 });
 
 // restart game btn
@@ -96,6 +127,11 @@ endBtn.addEventListener("click", restart);
 function restart() {
   blocks[`${food.x}-${food.y}`].classList.remove("food");
   startPage.style.display = "none";
+  score = 0;
+  time = `00-00`;
+  scoreId.innerText = score;
+  highscoreId.innerText = highscore;
+
   snake = [
     {
       x: Math.floor(Math.random() * rows),
@@ -107,6 +143,7 @@ function restart() {
     y: Math.floor(Math.random() * cols),
   };
   direction = "down";
+
   rndrIntervl = setInterval(() => {
     render();
   }, 300);
