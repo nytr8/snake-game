@@ -28,6 +28,7 @@ let snake = [
   },
 ];
 let direction = "right";
+
 let food = {
   x: Math.floor(Math.random() * rows),
   y: Math.floor(Math.random() * cols),
@@ -88,15 +89,38 @@ function render() {
     }
   }
 
-  snake.forEach((segment) => {
-    blocks[`${segment.x}-${segment.y}`].classList.remove("fill");
+  // snake.forEach((segment) => {
+  //   blocks[`${segment.x}-${segment.y}`].classList.remove("fill");
+  // });
+  snake.forEach((part) => {
+    blocks[`${part.x}-${part.y}`].classList.remove("head", "tail");
   });
 
+  // 1. Remove all old classes
+  snake.forEach((segment) => {
+    blocks[`${segment.x}-${segment.y}`].classList.remove(
+      "fill",
+      "head",
+      "tail"
+    );
+  });
+
+  // 2. Update snake body
   snake.unshift(head);
   snake.pop();
-  snake.forEach((evnt) => {
-    blocks[`${evnt.x}-${evnt.y}`].classList.add("fill");
+
+  // 3. Add fill class to all snake parts
+  snake.forEach((segment) => {
+    blocks[`${segment.x}-${segment.y}`].classList.add("fill");
   });
+
+  // 4. Add head class
+  let headSegment = snake[0];
+  blocks[`${headSegment.x}-${headSegment.y}`].classList.add("head");
+
+  // 5. Add tail class
+  let tailSegment = snake[snake.length - 1];
+  blocks[`${tailSegment.x}-${tailSegment.y}`].classList.add("tail");
 }
 
 //start game btn

@@ -74,18 +74,39 @@ main {
 }
 
 .cubes {
-    /* border-radius: 50%; */
     color: white;
-    border: 1px solid var(--bg-bg-color-border-secondary);
-    /* transition: cubic-bezier(0.19, 1, 0.22, 1); */
+    border-radius: 10px;
+    /* border: 1px solid var(--bg-bg-color-border-secondary); */
+    transition: 0.1s linear;
+
 }
 
 .fill {
-    background-color: rgb(255, 112, 112);
+    background-color: red;
+
 }
 
 .food {
+    background: url("https://png.pngtree.com/png-vector/20240131/ourmid/pngtree-isolated-red-strawberry-fruit-photography-strawberry-fruit-isolated-strawberry-png-image_11575099.png");
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.head {
+    width: 100%;
+    height: 100%;
+    background: url("https://www.freeiconspng.com/uploads/viber-logo-image-with-red-snake-head-24.jpg");
+    background-position: center;
+    background-size: cover;
+    border-radius: 12px;
+}
+
+.tail {
     background-color: red;
+    /* rounded tail */
 }
 
 .start-over {
